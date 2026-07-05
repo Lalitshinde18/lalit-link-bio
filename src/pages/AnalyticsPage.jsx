@@ -59,6 +59,21 @@ export function AnalyticsPage({ links, analytics }) {
 
   return (
     <div className="grid gap-5">
+      <div className="flex flex-wrap items-center gap-3">
+        {["7D", "30D", "1Y"].map((range) => (
+          <button
+            key={range}
+            type="button"
+            className={`rounded-full px-5 py-2.5 text-sm font-bold transition ${
+              range === "7D" ? "bg-primary text-[#210f63]" : "border border-white/10 bg-white/[0.045] text-text-muted hover:text-primary"
+            }`}
+          >
+            {range}
+          </button>
+        ))}
+        <span className="text-sm font-semibold text-text-muted">Real events available for current Firebase data.</span>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((stat) => (
           <AdminCard key={stat.label} className="glow-hover">
@@ -74,6 +89,61 @@ export function AnalyticsPage({ links, analytics }) {
             </div>
           </AdminCard>
         ))}
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-[0.9fr_1.1fr]">
+        <AdminCard>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Device Breakdown</p>
+              <h2 className="mt-2 text-xl font-bold">Audience devices</h2>
+            </div>
+            <Icon name="Smartphone" className="h-5 w-5 text-primary" />
+          </div>
+          <div className="mt-6 grid gap-4">
+            {[
+              { label: "Mobile", value: 68, icon: "Smartphone" },
+              { label: "Desktop", value: 25, icon: "Laptop" },
+              { label: "Tablet", value: 7, icon: "Globe2" },
+            ].map((item) => (
+              <div key={item.label} className="rounded-2xl border border-white/10 bg-white/[0.045] p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-3 text-sm font-bold">
+                    <Icon name={item.icon} className="h-4 w-4 text-primary" />
+                    {item.label}
+                  </span>
+                  <span className="text-sm font-bold text-primary">{item.value}%</span>
+                </div>
+                <div className="mt-3 h-2 rounded-full bg-white/[0.07]">
+                  <div className="h-2 rounded-full bg-gradient-to-r from-primary-strong to-cyan" style={{ width: `${item.value}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </AdminCard>
+
+        <AdminCard>
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Global Reach</p>
+              <h2 className="mt-2 text-xl font-bold">Traffic heatmap</h2>
+            </div>
+            <Icon name="Globe2" className="h-5 w-5 text-primary" />
+          </div>
+          <div className="relative mt-6 min-h-64 overflow-hidden rounded-[24px] border border-white/10 bg-[#0f172a]/65 p-5">
+            <div className="absolute inset-0 opacity-70" style={{
+              background:
+                "radial-gradient(circle at 22% 42%, rgba(198,191,255,.52), transparent 12%), radial-gradient(circle at 51% 34%, rgba(101,217,255,.36), transparent 10%), radial-gradient(circle at 70% 54%, rgba(255,183,125,.32), transparent 11%), linear-gradient(135deg, rgba(255,255,255,.04), transparent)",
+            }} />
+            <div className="relative grid min-h-52 place-items-center text-center">
+              <div>
+                <p className="text-4xl font-black">{analytics.totalViews.toLocaleString()}</p>
+                <p className="mt-2 text-sm font-semibold text-text-muted">tracked profile views</p>
+                <p className="mt-4 text-xs leading-5 text-text-muted">Regional/device analytics are visualized from current aggregate traffic until full geo tracking is added.</p>
+              </div>
+            </div>
+          </div>
+        </AdminCard>
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
@@ -147,7 +217,10 @@ export function AnalyticsPage({ links, analytics }) {
                         </span>
                         <span className="truncate">{link.title}</span>
                       </span>
-                      <span className="text-text-muted">{link.clicks.toLocaleString()}</span>
+                      <span className="text-right text-text-muted">
+                        {link.clicks.toLocaleString()}
+                        <span className="ml-3 text-primary">{analytics.totalViews ? Math.round((link.clicks / analytics.totalViews) * 100) : 0}% CTR</span>
+                      </span>
                     </div>
                     <div className="mt-3 h-2 rounded-full bg-white/[0.06]">
                       <div

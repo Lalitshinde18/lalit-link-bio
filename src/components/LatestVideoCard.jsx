@@ -5,7 +5,7 @@ export function LatestVideoCard({ video }) {
     <section className="w-full" aria-labelledby="latest-video-title">
       <p className="mb-3 pl-2 text-sm font-semibold text-text-muted">{video.eyebrow}</p>
       <article className="glass-panel glow-hover overflow-hidden rounded-[24px]">
-        <a href={video.url} target="_blank" rel="noreferrer" className="group block">
+        <a href={video.url} target="_blank" rel="noopener noreferrer" className="group block">
           <div className="relative aspect-video overflow-hidden">
             <img
               src={video.thumbnail || "/assets/video-thumbnail.svg"}
@@ -29,7 +29,7 @@ export function LatestVideoCard({ video }) {
           <a
             href={video.url}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary-strong to-primary px-5 py-3 text-sm font-bold text-white shadow-soft-glow transition duration-300 hover:-translate-y-0.5 hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-primary/60 sm:w-auto"
           >
             Watch Now

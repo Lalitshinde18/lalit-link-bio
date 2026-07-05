@@ -77,6 +77,8 @@ export const adminConfig = {
     { label: "Analytics", icon: "BarChart3", path: "/admin/analytics" },
     { label: "Appearance", icon: "Palette", path: "/admin/appearance" },
     { label: "QR Code", icon: "QrCode", path: "/admin/qr" },
+    { label: "Subscription", icon: "CreditCard", path: "/admin/subscription" },
+    { label: "Settings", icon: "Settings", path: "/admin/settings" },
   ],
 };
 

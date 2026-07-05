@@ -46,6 +46,15 @@ const themes = {
     accent: "#65d9ff",
     background: "#0f1118",
   },
+  canvas: {
+    id: "canvas",
+    name: "Clean Canvas",
+    primary: "#111827",
+    primaryStrong: "#2563eb",
+    secondary: "#14b8a6",
+    accent: "#f59e0b",
+    background: "#f8fafc",
+  },
 };
 
 const now = () => new Date().toISOString();
@@ -185,8 +194,10 @@ function sanitizeAppearance(appearance) {
   return {
     ...appearance,
     themeId: themes[appearance.themeId] ? appearance.themeId : "velvet",
-    buttonStyle: ["glass", "solid"].includes(appearance.buttonStyle) ? appearance.buttonStyle : "glass",
+    buttonStyle: ["glass", "solid", "wire", "soft"].includes(appearance.buttonStyle) ? appearance.buttonStyle : "glass",
     cardOpacity: Math.max(35, Math.min(85, Number(appearance.cardOpacity) || 54)),
+    profileLayout: ["center", "compact"].includes(appearance.profileLayout) ? appearance.profileLayout : "center",
+    customCssNote: sanitizeLongText(appearance.customCssNote || ""),
     themes,
     updatedAt: sanitizeText(appearance.updatedAt || now()),
   };
@@ -247,6 +258,8 @@ function requiredDefaults() {
       themeId: "velvet",
       buttonStyle: "glass",
       cardOpacity: 54,
+      profileLayout: "center",
+      customCssNote: "",
       themes,
       updatedAt: now(),
     },

@@ -4,9 +4,12 @@ import { AdminDashboard } from "./pages/AdminDashboard.jsx";
 import { AnalyticsPage } from "./pages/AnalyticsPage.jsx";
 import { AppearancePage } from "./pages/AppearancePage.jsx";
 import { AuthPage } from "./pages/AuthPage.jsx";
+import { HomePage } from "./pages/HomePage.jsx";
 import { LinksManager } from "./pages/LinksManager.jsx";
 import { ProfilePage } from "./pages/ProfilePage.jsx";
 import { QrPage } from "./pages/QrPage.jsx";
+import { SettingsPage } from "./pages/SettingsPage.jsx";
+import { SubscriptionPage } from "./pages/SubscriptionPage.jsx";
 import { profileConfig } from "./config/profile.js";
 import { storage } from "./services/storage.js";
 import { ProtectedRoute } from "./components/ProtectedRoute.jsx";
@@ -114,6 +117,10 @@ export default function App() {
     root.style.setProperty("--card-opacity", `${data.appearance.cardOpacity / 100}`);
   }, [data.appearance]);
 
+  if (path === "/home") return <HomePage />;
+  if (path === "/login") return <AuthPage mode="login" onSubmit={actions.login} currentUser={data.currentUser} />;
+  if (path === "/signup") return <AuthPage mode="signup" onSubmit={actions.signup} currentUser={data.currentUser} />;
+
   if (isLoading) {
     return (
       <main className="relative grid min-h-screen place-items-center bg-background px-5 text-text-main">
@@ -135,9 +142,6 @@ export default function App() {
     );
   }
 
-  if (path === "/login") return <AuthPage mode="login" onSubmit={actions.login} currentUser={data.currentUser} />;
-  if (path === "/signup") return <AuthPage mode="signup" onSubmit={actions.signup} currentUser={data.currentUser} />;
-
   if (path.startsWith("/admin")) {
     const pages = {
       "/admin": {
@@ -148,7 +152,7 @@ export default function App() {
       "/admin/links": {
         title: "My Links",
         subtitle: "Add, edit, delete, enable, disable, and reorder links. Every change saves instantly.",
-        content: <LinksManager links={data.links} profile={data.profile} onLinksChange={actions.setLinks} onProfileChange={actions.setProfile} />,
+        content: <LinksManager links={data.links} profile={data.profile} analytics={data.analytics} onLinksChange={actions.setLinks} onProfileChange={actions.setProfile} />,
       },
       "/admin/analytics": {
         title: "Analytics",
@@ -164,6 +168,16 @@ export default function App() {
         title: "QR Code",
         subtitle: "Generate a QR code for the public profile URL using saved QR settings.",
         content: <QrPage qrSettings={data.qrSettings} onQrSettingsChange={actions.setQrSettings} />,
+      },
+      "/admin/settings": {
+        title: "Settings",
+        subtitle: "Manage profile sharing, account health, and export-ready workspace data.",
+        content: <SettingsPage data={data} onQrSettingsChange={actions.setQrSettings} onProfileChange={actions.setProfile} />,
+      },
+      "/admin/subscription": {
+        title: "Subscription",
+        subtitle: "View your current plan, usage, and upgrade options without connecting payments yet.",
+        content: <SubscriptionPage data={data} />,
       },
     };
     const page = pages[path] || pages["/admin"];

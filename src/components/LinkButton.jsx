@@ -21,7 +21,7 @@ export function LinkButton({ link, onClick }) {
         href={link.url}
         onClick={onClick}
         target="_blank"
-        rel="noreferrer"
+        rel="noopener noreferrer"
         className="group rounded-[22px] bg-gradient-to-r from-primary-strong via-[#7f5df8] to-cyan p-[1.5px] shadow-soft-glow transition duration-300 hover:-translate-y-1 hover:scale-[1.01] hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-primary/60"
       >
         <span className="block rounded-[20px] bg-[#0f172a]/95 px-4 py-4">{content}</span>
@@ -34,7 +34,7 @@ export function LinkButton({ link, onClick }) {
       href={link.url}
       onClick={onClick}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       className="glass-button glow-hover group relative overflow-hidden rounded-[22px] px-4 py-4 transition duration-300 focus:outline-none focus:ring-2 focus:ring-primary/60 active:scale-[0.99]"
     >
       <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary-strong/10 to-transparent opacity-0 transition duration-700 group-hover:translate-x-full group-hover:opacity-100" />

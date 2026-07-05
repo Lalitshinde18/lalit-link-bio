@@ -13,6 +13,14 @@ const emptyLink = {
 
 const iconOptions = ["Link2", "Youtube", "Instagram", "Linkedin", "Github", "Sparkles", "BookOpen", "Mail", "PlayCircle"];
 const githubUsernamePattern = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
+const quickTemplates = [
+  { title: "YouTube Channel", icon: "Youtube", url: "https://youtube.com/" },
+  { title: "Instagram", icon: "Instagram", url: "https://instagram.com/" },
+  { title: "LinkedIn", icon: "Linkedin", url: "https://linkedin.com/" },
+  { title: "GitHub", icon: "Github", url: "https://github.com/" },
+  { title: "Business / Contact", icon: "Mail", url: "mailto:hello@example.com" },
+  { title: "AI Tools I Use", icon: "Sparkles", url: "https://example.com/ai-tools" },
+];
 
 function createId() {
   return `link_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -42,14 +50,22 @@ function getYouTubeThumbnail(url) {
   return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : "";
 }
 
-export function LinksManager({ links, profile, onLinksChange, onProfileChange }) {
+export function LinksManager({ links, profile, analytics, onLinksChange, onProfileChange }) {
   const [draft, setDraft] = useState(emptyLink);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState("");
   const [profileMessage, setProfileMessage] = useState("");
   const [profileError, setProfileError] = useState("");
   const [githubUsername, setGithubUsername] = useState("");
+  const [search, setSearch] = useState("");
   const sortedLinks = useMemo(() => [...links].sort((a, b) => a.order - b.order), [links]);
+  const filteredLinks = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return sortedLinks;
+    return sortedLinks.filter((link) => `${link.title} ${link.url}`.toLowerCase().includes(query));
+  }, [search, sortedLinks]);
+  const activeCount = sortedLinks.filter((link) => link.active).length;
+  const totalClicks = Object.values(analytics?.linkClicks || {}).reduce((sum, count) => sum + Number(count || 0), 0);
 
   function updateProfile(field, value) {
     setProfileMessage("");
@@ -204,6 +220,12 @@ export function LinksManager({ links, profile, onLinksChange, onProfileChange })
     onLinksChange(next);
   }
 
+  function useTemplate(template) {
+    setDraft({ ...emptyLink, ...template, active: true, featured: template.icon === "Youtube" });
+    setEditingId(null);
+    setError("");
+  }
+
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
       <div className="grid gap-5">
@@ -332,17 +354,38 @@ export function LinksManager({ links, profile, onLinksChange, onProfileChange })
         </AdminCard>
 
         <AdminCard>
-          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 className="text-lg font-bold">My Links</h2>
-            <span className="text-sm font-semibold text-text-muted">{sortedLinks.length} saved</span>
+          <div className="mb-5 flex flex-col gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-lg font-bold">My Links</h2>
+                <p className="mt-1 text-sm text-text-muted">{activeCount} active, {sortedLinks.length - activeCount} hidden, {totalClicks} total clicks</p>
+              </div>
+              <span className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-semibold text-text-muted">{sortedLinks.length} saved</span>
+            </div>
+            <label className="relative block">
+              <Icon name="Search" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
+              <input
+                className="form-input pl-11"
+                placeholder="Search links by title or URL"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </label>
           </div>
           {sortedLinks.length === 0 ? (
             <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-6 text-center text-sm font-semibold text-text-muted">
               No links yet. Add your first link from the form.
             </div>
+          ) : filteredLinks.length === 0 ? (
+            <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-6 text-center text-sm font-semibold text-text-muted">
+              No links match your search.
+            </div>
           ) : (
             <div className="grid gap-3">
-              {sortedLinks.map((link, index) => (
+              {filteredLinks.map((link) => {
+                const index = sortedLinks.findIndex((item) => item.id === link.id);
+                const clicks = Number(analytics?.linkClicks?.[link.id] || 0);
+                return (
                 <article
                   key={link.id}
                   className="grid gap-3 rounded-2xl border border-white/10 bg-white/[0.045] p-4 xl:grid-cols-[1fr_auto] xl:items-center"
@@ -354,6 +397,7 @@ export function LinksManager({ links, profile, onLinksChange, onProfileChange })
                     <div className="min-w-0">
                       <p className="truncate font-bold">{link.title}</p>
                       <p className="truncate text-sm text-text-muted">{link.url}</p>
+                      <p className="mt-1 text-xs font-semibold text-primary">{clicks} clicks</p>
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -380,7 +424,8 @@ export function LinksManager({ links, profile, onLinksChange, onProfileChange })
                     </button>
                   </div>
                 </article>
-              ))}
+              );
+              })}
             </div>
           )}
         </AdminCard>
@@ -388,6 +433,22 @@ export function LinksManager({ links, profile, onLinksChange, onProfileChange })
 
       <AdminCard>
         <h2 className="text-lg font-bold">{editingId ? "Edit Link" : "Add Link"}</h2>
+        <div className="mt-4 grid gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-text-muted">Quick templates</p>
+          <div className="flex flex-wrap gap-2">
+            {quickTemplates.map((template) => (
+              <button
+                key={template.title}
+                type="button"
+                onClick={() => useTemplate(template)}
+                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.045] px-3 py-2 text-xs font-bold text-text-muted transition hover:border-primary/30 hover:text-primary"
+              >
+                <Icon name={template.icon} className="h-3.5 w-3.5" />
+                {template.title}
+              </button>
+            ))}
+          </div>
+        </div>
         <form className="mt-5 grid gap-4" onSubmit={saveLink}>
           <label className="grid gap-2 text-sm font-semibold text-text-muted">
             Title

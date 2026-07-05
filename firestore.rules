@@ -10,13 +10,24 @@ service cloud.firestore {
       return signedIn() && request.auth.uid == uid;
     }
 
+    function hasOnlyKeys(keys) {
+      return request.resource.data.keys().hasOnly(keys);
+    }
+
     match /site/main {
       allow read: if true;
-      allow write: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.ownerId == request.auth.uid
+        && hasOnlyKeys(['ownerId', 'username', 'updatedAt']);
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && request.resource.data.ownerId == resource.data.ownerId
+        && hasOnlyKeys(['ownerId', 'username', 'updatedAt']);
+      allow delete: if false;
     }
 
     match /users/{uid} {
-      allow read: if signedIn();
+      allow read: if isOwner(uid);
       allow create, update, delete: if isOwner(uid);
     }
 
@@ -50,7 +61,11 @@ service cloud.firestore {
 
     match /analytics/{uid} {
       allow read: if isOwner(uid);
-      allow create, update: if true;
+      allow create, update: if hasOnlyKeys(['totalViews', 'linkClicks', 'events', 'lastViewedAt'])
+        && request.resource.data.totalViews is int
+        && request.resource.data.totalViews >= 0
+        && request.resource.data.events is list
+        && request.resource.data.events.size() <= 200;
       allow delete: if isOwner(uid);
     }
   }
