@@ -4,7 +4,7 @@ export function LatestVideoCard({ video }) {
   return (
     <section className="w-full" aria-labelledby="latest-video-title">
       <p className="mb-3 pl-2 text-sm font-semibold text-text-muted">{video.eyebrow}</p>
-      <article className="glass-panel overflow-hidden rounded-[24px]">
+      <article className="glass-panel glow-hover overflow-hidden rounded-[24px]">
         <a href={video.url} target="_blank" rel="noreferrer" className="group block">
           <div className="relative aspect-video overflow-hidden">
             <img
@@ -17,7 +17,7 @@ export function LatestVideoCard({ video }) {
               }}
             />
             <span className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
-            <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-[#210f63] shadow-glow transition duration-300 group-hover:scale-110">
+            <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white shadow-glow backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-primary-strong">
               <Icon name="Play" className="h-7 w-7 fill-current" strokeWidth={2.5} />
             </span>
           </div>

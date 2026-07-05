@@ -11,7 +11,7 @@ export function SocialIcons({ socials, onSocialClick }) {
           target="_blank"
           rel="noreferrer"
           aria-label={social.label}
-          className="glass-button grid h-11 w-11 place-items-center rounded-full text-text-muted transition duration-200 hover:-translate-y-1 hover:scale-105 hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/60"
+          className="glass-button grid h-12 w-12 place-items-center rounded-full text-text-muted transition duration-300 hover:-translate-y-1 hover:scale-105 hover:border-primary/30 hover:bg-white/[0.09] hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary/60"
         >
           <Icon name={social.icon} className="h-5 w-5" />
         </a>
