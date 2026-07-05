@@ -1,0 +1,36 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Latest AI video thumbnail placeholder</title>
+  <desc id="desc">A futuristic dark YouTube thumbnail placeholder for Lalit Shinde's AI tutorial video.</desc>
+  <defs>
+    <radialGradient id="a" cx="32%" cy="24%" r="62%">
+      <stop stop-color="#65D9FF" stop-opacity=".48"/>
+      <stop offset=".42" stop-color="#6C5CE7" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#13121B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="76%" cy="44%" r="55%">
+      <stop stop-color="#FFB77D" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#D0BCFF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#13121B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="175" y1="158" x2="1104" y2="562">
+      <stop stop-color="#65D9FF"/>
+      <stop offset=".5" stop-color="#C6BFFF"/>
+      <stop offset="1" stop-color="#FFB77D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#0E0D15"/>
+  <rect width="1280" height="720" fill="url(#a)"/>
+  <rect width="1280" height="720" fill="url(#b)"/>
+  <g opacity=".36" stroke="#E5E0ED" stroke-width="1">
+    <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280"/>
+    <path d="M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720"/>
+  </g>
+  <path d="M182 478c129-175 236-214 354-111 89 78 150 103 224 31 76-73 160-77 337-12" stroke="url(#line)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M182 478c129-175 236-214 354-111 89 78 150 103 224 31 76-73 160-77 337-12" stroke="#C6BFFF" stroke-opacity=".32" stroke-width="30" stroke-linecap="round"/>
+  <g fill="#FAF6FF">
+    <text x="94" y="214" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="800">AI WORKFLOWS</text>
+    <text x="100" y="282" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="600" fill="#C8C4D7">Tools, prompts, and creator systems</text>
+  </g>
+  <rect x="96" y="514" width="310" height="56" rx="28" fill="#C6BFFF" fill-opacity=".16" stroke="#C6BFFF" stroke-opacity=".38"/>
+  <text x="132" y="551" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#FAF6FF">Lalit Shinde</text>
+</svg>
